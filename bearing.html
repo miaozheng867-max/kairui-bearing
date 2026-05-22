@@ -1,667 +1,334 @@
-<!DOCTYPE html>
-
-<html lang="zh-CN">
-
-<head>
-
-  <meta charset="utf-8">
-
-  <meta name="description" content="凯瑞精工轴承产品中心 - 深沟球轴承、调心球轴承、圆柱滚子轴承、角接触球轴承等全系列产品，型号齐全。">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>产品中心 - 瓦房店凯瑞精工轴承有限公司</title>
-
-  <style>
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-
-      font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
-
-      color: #333;
-
-      background: #f5f6f8;
-
-      line-height: 1.6;
-
-    }
-
-    a { text-decoration: none; color: inherit; }
-
-    img { max-width: 100%; display: block; }
-
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-
-
-
-    /* ===== 导航 ===== */
-
-    .nav-bar {
-
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-
-      padding: 20px 60px;
-
-      display: flex; align-items: center; justify-content: space-between;
-
-      backdrop-filter: blur(12px);
-
-      background: rgba(10,15,26,0.6);
-
-      border-bottom: 1px solid rgba(255,255,255,0.04);
-
-    }
-
-    .nav-logo { display: flex; align-items: center; gap: 14px; }
-
-    .nav-logo .icon {
-
-      width: 44px; height: 44px;
-
-      background: linear-gradient(135deg, #b22222, #d43b3b);
-
-      border-radius: 8px;
-
-      display: flex; align-items: center; justify-content: center;
-
-      font-weight: 900; font-size: 13px; letter-spacing: 1px; color: #fff;
-
-    }
-
-    .nav-logo .text h1 { font-size: 18px; font-weight: 700; color: #fff; }
-
-    .nav-logo .text span { font-size: 11px; color: rgba(255,255,255,0.3); }
-
-    .nav-links { display: flex; gap: 32px; }
-
-    .nav-links a {
-
-      font-size: 13px; color: rgba(255,255,255,0.4);
-
-      letter-spacing: 1px; transition: color .3s; position: relative;
-
-    }
-
-    .nav-links a::after {
-
-      content: ''; position: absolute; bottom: -4px; left: 0;
-
-      width: 0; height: 1.5px; background: #b22222; transition: width .3s;
-
-    }
-
-    .nav-links a:hover { color: #fff; }
-
-    .nav-links a:hover::after { width: 100%; }
-
-    .nav-links a.active { color: #fff; }
-
-    .nav-links a.active::after { width: 100%; }
-
-
-
-    /* ===== 页面顶部（小而精致） ===== */
-
-    .page-top {
-
-      margin-top: 84px;
-
-      padding: 32px 0 24px;
-
-      background: #fff;
-
-      border-bottom: 1px solid #e8e8e8;
-
-    }
-
-    .page-top .wrap {
-
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-
-    }
-
-    .page-top .left .breadcrumb {
-
-      font-size: 12px; color: #bbb; margin-bottom: 6px;
-
-    }
-
-    .page-top .left .breadcrumb a { color: #bbb; }
-
-    .page-top .left .breadcrumb span { color: #b22222; }
-
-    .page-top .left h2 {
-
-      font-size: 24px; font-weight: 700; color: #1a2a3a;
-
-    }
-
-    .page-top .left h2 .accent {
-
-      background: linear-gradient(90deg, #b22222, #e86060);
-
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-
-      background-clip: text;
-
-    }
-
-    .page-top .right {
-
-      font-size: 12px; color: #bbb; letter-spacing: 1px;
-
-    }
-
-
-
-    /* ===== 产品模块 ===== */
-
-    .product-module { margin: 32px 0; }
-
-    .product-module .module-bg {
-
-      background: linear-gradient(135deg, #1a2a3a, #2a4a6a);
-
-      border-radius: 16px; padding: 36px 32px 44px;
-
-      position: relative; overflow: hidden;
-
-    }
-
-    .product-module .module-bg::before {
-
-      content: ''; position: absolute; width: 300px; height: 300px; border-radius: 50%;
-
-      background: radial-gradient(circle, rgba(178,34,34,0.06), transparent 70%);
-
-      top: -80px; right: -80px;
-
-    }
-
-    .product-module .module-title { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 4px; position: relative; z-index: 1; }
-
-    .product-module .module-sub { font-size: 12px; color: rgba(255,255,255,0.3); letter-spacing: 2px; margin-bottom: 24px; position: relative; z-index: 1; }
-
-
-
-    .sub-tabs { display: flex; gap: 4px; margin-bottom: 20px; position: relative; z-index: 1; flex-wrap: wrap; }
-
-    .sub-tabs .tab {
-
-      padding: 8px 24px; border-radius: 6px 6px 0 0;
-
-      background: rgba(255,255,255,0.06);
-
-      color: rgba(255,255,255,0.4); font-size: 13px; font-weight: 500;
-
-      transition: all .2s;
-
-    }
-
-    .sub-tabs .tab.active, .sub-tabs .tab.active2 { background: rgba(255,255,255,0.1); color: #fff; border-bottom: 2px solid #e86060; }
-
-
-
-    .card-row {
-
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-
-      gap: 14px; position: relative; z-index: 1;
-
-    }
-
-    .card-row .product-item {
-
-      background: #fff; border-radius: 10px; padding: 20px 14px 16px;
-
-      text-align: center; transition: all .25s; border: 1px solid rgba(255,255,255,0.15);
-
-    }
-
-    .card-row .product-item:hover {
-
-      transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); border-color: #b22222;
-
-    }
-
-    .card-row .product-item img { max-height: 70px; margin: 0 auto 12px; object-fit: contain; }
-
-    .card-row .product-item .pname { font-size: 13px; font-weight: 600; color: #1a2a3a; margin-bottom: 2px; }
-
-    .card-row .product-item .arrow { font-size: 16px; color: #ccc; transition: color .2s; }
-
-    .card-row .product-item:hover .arrow { color: #b22222; }
-
-
-
-    /* ===== 关于 & 联系 ===== */
-
-    .about-wrap { background: #fff; border-radius: 16px; padding: 40px; margin: 32px 0; border: 1px solid #e8e8e8; }
-
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-
-    .about-left h3 { font-size: 22px; font-weight: 700; color: #1a2a3a; margin-bottom: 16px; }
-
-    .about-left h3 .accent { background: linear-gradient(90deg, #b22222, #e86060); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-
-    .about-left p { font-size: 14px; color: #666; line-height: 1.8; margin-bottom: 10px; }
-
-    .about-left p strong { color: #1a2a3a; }
-
-    .about-left .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
-
-    .about-left .stats .item { background: #f8f9fc; border-radius: 8px; padding: 14px; text-align: center; }
-
-    .about-left .stats .item .num { font-size: 22px; font-weight: 900; color: #b22222; }
-
-    .about-left .stats .item .label { font-size: 11px; color: #999; margin-top: 2px; }
-
-    .about-right .card { background: #f8f9fc; border-radius: 12px; padding: 24px; }
-
-    .about-right .card h4 { font-size: 15px; font-weight: 700; margin-bottom: 14px; color: #1a2a3a; }
-
-    .about-right .card .row { display: flex; gap: 8px; margin-bottom: 10px; font-size: 13px; color: #666; }
-
-    .about-right .card .row strong { color: #1a2a3a; }
-
-    .about-right .card .tag { display: inline-block; background: #fff; color: #b22222; border: 1px solid #e8dcd0; font-size: 11px; padding: 2px 10px; border-radius: 100px; margin: 2px; }
-
-
-
-    .contact-wrap { background: #fff; border-radius: 16px; padding: 40px; margin: 32px 0; border: 1px solid #e8e8e8; }
-
-    .contact-wrap h3 { font-size: 22px; font-weight: 700; text-align: center; margin-bottom: 28px; color: #1a2a3a; }
-
-    .contact-wrap h3 .accent { background: linear-gradient(90deg, #b22222, #e86060); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-
-    .contact-info .block { margin-bottom: 20px; }
-
-    .contact-info .block h4 { font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #1a2a3a; }
-
-    .contact-info .block p { font-size: 13px; color: #888; line-height: 1.7; }
-
-    .contact-form { background: #f8f9fc; border-radius: 12px; padding: 28px; }
-
-    .contact-form h4 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: #1a2a3a; }
-
-    .contact-form p { font-size: 13px; color: #888; margin-bottom: 16px; line-height: 1.7; }
-
-    .btn { display: inline-block; padding: 12px 32px; background: linear-gradient(135deg,#b22222,#d43b3b); color: #fff; border-radius: 8px; font-weight: 600; font-size: 13px; transition: all .3s; }
-
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(178,34,34,0.2); }
-
-
-
-    .footer { text-align: center; padding: 28px 0; font-size: 12px; color: #bbb; border-top: 1px solid #e8e8e8; }
-
-
-
-    @media (max-width: 960px) { .about-grid, .contact-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
-
-    @media (max-width: 600px) { .card-row { grid-template-columns: 1fr 1fr; } .nav-bar { padding: 16px 24px; } }
-
-  </style>
-
-</head>
-
-<body>
-
-
-
-<nav class="nav-bar">
-
-  <a href="index.html" style="display:flex;align-items:center;gap:14px;">
-
-    <div class="nav-logo">
-
-      <div class="icon">凯瑞</div>
-
-      <div class="text"><h1>凯瑞精工轴承</h1><span>瓦房店凯瑞精工轴承有限公司</span></div>
-
-    </div>
-
-  </a>
-
-  <div class="nav-links">
-
-    <a href="index.html">首页</a>
-
-    <a href="/about.html" class="active">产品中心</a>
-
-    <a href="#about">关于我们</a>
-
-    <a href="#contact">联系我们</a>
-
-  </div>
-
-</nav>
-
-
-
-<!-- ===== 小的顶部标识区（替代原来的大Banner） ===== -->
-
-<div class="page-top">
-
-  <div class="wrap">
-
-    <div class="left">
-
-      <div class="breadcrumb"><a href="index.html">首页</a> / <span>产品中心</span></div>
-
-      <h2>全系列 <span class="accent">高品质轴承</span></h2>
-
-    </div>
-
-    <div class="right">向心轴承 · 推力轴承</div>
-
-  </div>
-
-</div>
-
-
-
-<div class="wrap">
-
-  <!-- 向心轴承 -->
-
-  <div class="product-module">
-
-    <div class="module-bg">
-
-      <div class="module-title">向心轴承</div>
-
-      <div class="module-sub">RADIAL BEARINGS</div>
-
-      <div class="sub-tabs">
-
-        <span class="tab active">向心球轴承</span>
-
-        <span class="tab">向心滚子轴承</span>
-
-      </div>
-
-      <div class="card-row">
-
-        <a href="detail.html" class="product-item">
-
-          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/1631670626ffa986df0afbe624.png" alt="">
-
-          <div class="pname">深沟球轴承</div><div class="arrow">→</div>
-
-        </a>
-
-        <a href="/contact.html" class="product-item">
-
-          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/163167090419d2917609aa96a9.png" alt="">
-
-          <div class="pname">角接触球轴承</div><div class="arrow">→</div>
-
-        </a>
-
-        <a href="/contact.html" class="product-item">
-
-          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/16316710108da58bd08d31b307.png" alt="">
-
-          <div class="pname">调心球轴承</div><div class="arrow">→</div>
-
-        </a>
-
-      </div>
-
-      <div class="sub-tabs" style="margin-top:14px;"><span class="tab active2">向心滚子轴承</span></div>
-
-      <div class="card-row">
-
-        <a href="#" class="product-item">
-
-          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/163167106443613a85f4f15ad8.png" alt="">
-
-          <div class="pname">圆柱滚子轴承</div><div class="arrow">→</div>
-
-        </a>
-
-        <a href="#" class="product-item">
-
-          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/1631671384c63929e97a7ac0b2.png" alt="">
-
-          <div class="pname">圆锥滚子轴承</div><div class="arrow">→</div>
-
-        </a>
-
-        <a href="#" class="product-item">
-
-          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/16316715443af078cc406b9f38.png" alt="">
-
-          <div class="pname">调心滚子轴承</div><div class="arrow">→</div>
-
-        </a>
-
-      </div>
-
-    </div>
-
-  </div>
-
-
-
-  <!-- 推力轴承 -->
-
-  <div class="product-module">
-
-    <div class="module-bg">
-
-      <div class="module-title">推力轴承</div>
-
-      <div class="module-sub">THRUST BEARINGS</div>
-
-      <div class="sub-tabs">
-
-        <span class="tab active">推力球轴承</span>
-
-        <span class="tab">推力滚子轴承</span>
-
-        <span class="tab">推力角接触球轴承</span>
-
-      </div>
-
-      <div class="card-row">
-
-        <a href="#" class="product-item">
-
-          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/1631671685499e9d014b363bc2.png" alt="">
-
-          <div class="pname">单向推力球轴承</div><div class="arrow">→</div>
-
-        </a>
-
-        <a href="#" class="product-item">
-
-          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/163167176276eb13a2d8ac9c25.png" alt="">
-
-          <div class="pname">双向推力球轴承</div><div class="arrow">→</div>
-
-        </a>
-
-        <a href="#" class="product-item">
-
-          <img src="https://www.zwz-bearing.com//Public/Upload/image/20211110/1636523429e20aa29c7c4376d6.png" alt="">
-
-          <div class="pname">带外罩推力球轴承</div><div class="arrow">→</div>
-
-        </a>
-
-      </div>
-
-      <div class="sub-tabs" style="margin-top:14px;"><span class="tab active2">推力滚子轴承</span></div>
-
-      <div class="card-row">
-
-        <a href="#" class="product-item">
-
-          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/163167180598b9da744a1ba046.png" alt="">
-
-          <div class="pname">推力圆柱滚子轴承</div><div class="arrow">→</div>
-
-        </a>
-
-        <a href="#" class="product-item">
-
-          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/16316718334878ec6c2e698305.png" alt="">
-
-          <div class="pname">推力圆锥滚子轴承</div><div class="arrow">→</div>
-
-        </a>
-
-        <a href="#" class="product-item">
-
-          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/1631671901ab10bf688491d7aa.png" alt="">
-
-          <div class="pname">推力调心滚子轴承</div><div class="arrow">→</div>
-
-        </a>
-
-      </div>
-
-      <div class="sub-tabs" style="margin-top:14px;"><span class="tab active2">推力角接触球轴承</span></div>
-
-      <div class="card-row">
-
-        <a href="#" class="product-item">
-
-          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/163167176276eb13a2d8ac9c25.png" alt="">
-
-          <div class="pname">双向推力角接触球轴承</div><div class="arrow">→</div>
-
-        </a>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</div>
-
-
-
-<!-- 关于 -->
-
-<div class="wrap" id="about">
-
-  <div class="about-wrap">
-
-    <div class="about-grid">
-
-      <div class="about-left">
-
-        <h3>关于 <span class="accent">凯瑞精工轴承</span></h3>
-
-        <p><strong>瓦房店凯瑞精工轴承有限公司</strong> 坐落于"中国轴承之都"辽宁省瓦房店市，专业从事高品质轴承研发、生产与销售。</p>
-
-        <p>公司拥有先进的数控生产设备和精密检测仪器，严格遵循 ISO9001 质量管理体系。产品广泛应用于汽车工业、矿山冶金、工程机械、风电能源等行业。</p>
-
-        <p>全国销售由 <strong>上海瑞赐传动科技有限公司</strong> 全面负责。</p>
-
-        <div class="stats">
-
-          <div class="item"><div class="num">500万+</div><div class="label">年产能（套）</div></div>
-
-          <div class="item"><div class="num">1000+</div><div class="label">轴承型号</div></div>
-
-          <div class="item"><div class="num">20+</div><div class="label">行业经验</div></div>
-
-          <div class="item"><div class="num">ISO</div><div class="label">质量管理</div></div>
-
-        </div>
-
-      </div>
-
-      <div class="about-right">
-
-        <div class="card">
-
-          <h4>🏭 生产基地</h4>
-
-          <div class="row"><span>🏭</span><span><strong>瓦房店凯瑞精工轴承有限公司</strong><br>辽宁省瓦房店市</span></div>
-
-          <div class="row"><span>📍</span><span><strong>上海瑞赐传动科技有限公司</strong><br>上海市 · 全国销售中心</span></div>
-
-          <div class="row"><span>📞</span><span>销售热线：18930707712</span></div>
-
-          <div style="margin-top:12px;padding-top:12px;border-top:1px solid #e8e8e8;">
-
-            <strong style="font-size:12px;color:#999;">主营：</strong>
-
-            <span class="tag">深沟球</span><span class="tag">角接触</span><span class="tag">调心球</span>
-
-            <span class="tag">圆柱滚子</span><span class="tag">圆锥滚子</span><span class="tag">调心滚子</span>
-
-            <span class="tag">推力</span><span class="tag">非标定制</span>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</div>
-
-
-
-<!-- 联系 -->
-
-<div class="wrap" id="contact">
-
-  <div class="contact-wrap">
-
-    <h3>联系 <span class="accent">我们</span></h3>
-
-    <div class="contact-grid">
-
-      <div class="contact-info">
-
-        <div class="block"><h4>📞 销售咨询</h4><p><strong>上海瑞赐传动科技有限公司</strong></p><p>电话：18930707712 · 邮箱：shanghairuici@163.com</p></div>
-
-        <div class="block"><h4>🏭 生产制造</h4><p><strong>瓦房店凯瑞精工轴承有限公司</strong><br>辽宁省瓦房店市</p></div>
-
-        <div class="block"><h4>🕐 工作时间</h4><p>周一至周五 08:00-17:00 · 周六 08:00-12:00</p></div>
-
-      </div>
-
-      <div class="contact-form">
-
-        <h4>✉️ 在线咨询</h4>
-
-        <p>提供产品型号或工况参数，工程师为您推荐最优方案。批量采购可享优惠报价。</p>
-
-        <span class="btn">📞 拨打电话咨询</span>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</div>
-
-
-
-<div class="footer">
-
-  <div class="wrap">瓦房店凯瑞精工轴承有限公司 &nbsp;|&nbsp; 辽宁·瓦房店 &nbsp;|&nbsp; 销售：上海瑞赐传动科技有限公司</div>
-
-</div>
-
-
-
-</body>
-
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="凯瑞精工轴承产品中心 - 深沟球轴承、调心球轴承、圆柱滚子轴承、角接触球轴承等全系列产品，型号齐全。">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>产品中心 - 瓦房店凯瑞精工轴承有限公司</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: #333;
+      background: #f5f6f8;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== 导航 ===== */
+    .nav-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 20px 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      backdrop-filter: blur(12px);
+      background: rgba(10,15,26,0.6);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 14px; }
+    .nav-logo .icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, #b22222, #d43b3b);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 13px; letter-spacing: 1px; color: #fff;
+    }
+    .nav-logo .text h1 { font-size: 18px; font-weight: 700; color: #fff; }
+    .nav-logo .text span { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      font-size: 13px; color: rgba(255,255,255,0.4);
+      letter-spacing: 1px; transition: color .3s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1.5px; background: #b22222; transition: width .3s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: #fff; }
+    .nav-links a.active::after { width: 100%; }
+
+    /* ===== 页面顶部（小而精致） ===== */
+    .page-top {
+      margin-top: 84px;
+      padding: 32px 0 24px;
+      background: #fff;
+      border-bottom: 1px solid #e8e8e8;
+    }
+    .page-top .wrap {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .page-top .left .breadcrumb {
+      font-size: 12px; color: #bbb; margin-bottom: 6px;
+    }
+    .page-top .left .breadcrumb a { color: #bbb; }
+    .page-top .left .breadcrumb span { color: #b22222; }
+    .page-top .left h2 {
+      font-size: 24px; font-weight: 700; color: #1a2a3a;
+    }
+    .page-top .left h2 .accent {
+      background: linear-gradient(90deg, #b22222, #e86060);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .page-top .right {
+      font-size: 12px; color: #bbb; letter-spacing: 1px;
+    }
+
+    /* ===== 产品模块 ===== */
+    .product-module { margin: 32px 0; }
+    .product-module .module-bg {
+      background: linear-gradient(135deg, #1a2a3a, #2a4a6a);
+      border-radius: 16px; padding: 36px 32px 44px;
+      position: relative; overflow: hidden;
+    }
+    .product-module .module-bg::before {
+      content: ''; position: absolute; width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(178,34,34,0.06), transparent 70%);
+      top: -80px; right: -80px;
+    }
+    .product-module .module-title { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 4px; position: relative; z-index: 1; }
+    .product-module .module-sub { font-size: 12px; color: rgba(255,255,255,0.3); letter-spacing: 2px; margin-bottom: 24px; position: relative; z-index: 1; }
+
+    .sub-tabs { display: flex; gap: 4px; margin-bottom: 20px; position: relative; z-index: 1; flex-wrap: wrap; }
+    .sub-tabs .tab {
+      padding: 8px 24px; border-radius: 6px 6px 0 0;
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.4); font-size: 13px; font-weight: 500;
+      transition: all .2s;
+    }
+    .sub-tabs .tab.active, .sub-tabs .tab.active2 { background: rgba(255,255,255,0.1); color: #fff; border-bottom: 2px solid #e86060; }
+
+    .card-row {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 14px; position: relative; z-index: 1;
+    }
+    .card-row .product-item {
+      background: #fff; border-radius: 10px; padding: 20px 14px 16px;
+      text-align: center; transition: all .25s; border: 1px solid rgba(255,255,255,0.15);
+    }
+    .card-row .product-item:hover {
+      transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); border-color: #b22222;
+    }
+    .card-row .product-item img { max-height: 70px; margin: 0 auto 12px; object-fit: contain; }
+    .card-row .product-item .pname { font-size: 13px; font-weight: 600; color: #1a2a3a; margin-bottom: 2px; }
+    .card-row .product-item .arrow { font-size: 16px; color: #ccc; transition: color .2s; }
+    .card-row .product-item:hover .arrow { color: #b22222; }
+
+    /* ===== 关于 & 联系 ===== */
+    .about-wrap { background: #fff; border-radius: 16px; padding: 40px; margin: 32px 0; border: 1px solid #e8e8e8; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .about-left h3 { font-size: 22px; font-weight: 700; color: #1a2a3a; margin-bottom: 16px; }
+    .about-left h3 .accent { background: linear-gradient(90deg, #b22222, #e86060); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .about-left p { font-size: 14px; color: #666; line-height: 1.8; margin-bottom: 10px; }
+    .about-left p strong { color: #1a2a3a; }
+    .about-left .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    .about-left .stats .item { background: #f8f9fc; border-radius: 8px; padding: 14px; text-align: center; }
+    .about-left .stats .item .num { font-size: 22px; font-weight: 900; color: #b22222; }
+    .about-left .stats .item .label { font-size: 11px; color: #999; margin-top: 2px; }
+    .about-right .card { background: #f8f9fc; border-radius: 12px; padding: 24px; }
+    .about-right .card h4 { font-size: 15px; font-weight: 700; margin-bottom: 14px; color: #1a2a3a; }
+    .about-right .card .row { display: flex; gap: 8px; margin-bottom: 10px; font-size: 13px; color: #666; }
+    .about-right .card .row strong { color: #1a2a3a; }
+    .about-right .card .tag { display: inline-block; background: #fff; color: #b22222; border: 1px solid #e8dcd0; font-size: 11px; padding: 2px 10px; border-radius: 100px; margin: 2px; }
+
+    .contact-wrap { background: #fff; border-radius: 16px; padding: 40px; margin: 32px 0; border: 1px solid #e8e8e8; }
+    .contact-wrap h3 { font-size: 22px; font-weight: 700; text-align: center; margin-bottom: 28px; color: #1a2a3a; }
+    .contact-wrap h3 .accent { background: linear-gradient(90deg, #b22222, #e86060); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .contact-info .block { margin-bottom: 20px; }
+    .contact-info .block h4 { font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #1a2a3a; }
+    .contact-info .block p { font-size: 13px; color: #888; line-height: 1.7; }
+    .contact-form { background: #f8f9fc; border-radius: 12px; padding: 28px; }
+    .contact-form h4 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: #1a2a3a; }
+    .contact-form p { font-size: 13px; color: #888; margin-bottom: 16px; line-height: 1.7; }
+    .btn { display: inline-block; padding: 12px 32px; background: linear-gradient(135deg,#b22222,#d43b3b); color: #fff; border-radius: 8px; font-weight: 600; font-size: 13px; transition: all .3s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(178,34,34,0.2); }
+
+    .footer { text-align: center; padding: 28px 0; font-size: 12px; color: #bbb; border-top: 1px solid #e8e8e8; }
+
+    @media (max-width: 960px) { .about-grid, .contact-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    @media (max-width: 600px) { .card-row { grid-template-columns: 1fr 1fr; } .nav-bar { padding: 16px 24px; } }
+  </style>
+</head>
+<body>
+
+<nav class="nav-bar">
+  <a href="index.html" style="display:flex;align-items:center;gap:14px;">
+    <div class="nav-logo">
+      <div class="icon">凯瑞</div>
+      <div class="text"><h1>凯瑞精工轴承</h1><span>瓦房店凯瑞精工轴承有限公司</span></div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">首页</a>
+    <a href="/about.html" class="active">产品中心</a>
+    <a href="#about">关于我们</a>
+    <a href="#contact">联系我们</a>
+  </div>
+</nav>
+
+<!-- ===== 小的顶部标识区（替代原来的大Banner） ===== -->
+<div class="page-top">
+  <div class="wrap">
+    <div class="left">
+      <div class="breadcrumb"><a href="index.html">首页</a> / <span>产品中心</span></div>
+      <h2>全系列 <span class="accent">高品质轴承</span></h2>
+    </div>
+    <div class="right">向心轴承 · 推力轴承</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- 向心轴承 -->
+  <div class="product-module">
+    <div class="module-bg">
+      <div class="module-title">向心轴承</div>
+      <div class="module-sub">RADIAL BEARINGS</div>
+      <div class="sub-tabs">
+        <span class="tab active">向心球轴承</span>
+        <span class="tab">向心滚子轴承</span>
+      </div>
+      <div class="card-row">
+        <a href="detail.html" class="product-item">
+          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/1631670626ffa986df0afbe624.png" alt="">
+          <div class="pname">深沟球轴承</div><div class="arrow">→</div>
+        </a>
+        <a href="/contact.html" class="product-item">
+          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/163167090419d2917609aa96a9.png" alt="">
+          <div class="pname">角接触球轴承</div><div class="arrow">→</div>
+        </a>
+        <a href="/contact.html" class="product-item">
+          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/16316710108da58bd08d31b307.png" alt="">
+          <div class="pname">调心球轴承</div><div class="arrow">→</div>
+        </a>
+      </div>
+      <div class="sub-tabs" style="margin-top:14px;"><span class="tab active2">向心滚子轴承</span></div>
+      <div class="card-row">
+        <a href="#" class="product-item">
+          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/163167106443613a85f4f15ad8.png" alt="">
+          <div class="pname">圆柱滚子轴承</div><div class="arrow">→</div>
+        </a>
+        <a href="#" class="product-item">
+          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/1631671384c63929e97a7ac0b2.png" alt="">
+          <div class="pname">圆锥滚子轴承</div><div class="arrow">→</div>
+        </a>
+        <a href="#" class="product-item">
+          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/16316715443af078cc406b9f38.png" alt="">
+          <div class="pname">调心滚子轴承</div><div class="arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 推力轴承 -->
+  <div class="product-module">
+    <div class="module-bg">
+      <div class="module-title">推力轴承</div>
+      <div class="module-sub">THRUST BEARINGS</div>
+      <div class="sub-tabs">
+        <span class="tab active">推力球轴承</span>
+        <span class="tab">推力滚子轴承</span>
+        <span class="tab">推力角接触球轴承</span>
+      </div>
+      <div class="card-row">
+        <a href="#" class="product-item">
+          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/1631671685499e9d014b363bc2.png" alt="">
+          <div class="pname">单向推力球轴承</div><div class="arrow">→</div>
+        </a>
+        <a href="#" class="product-item">
+          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/163167176276eb13a2d8ac9c25.png" alt="">
+          <div class="pname">双向推力球轴承</div><div class="arrow">→</div>
+        </a>
+        <a href="#" class="product-item">
+          <img src="https://www.zwz-bearing.com//Public/Upload/image/20211110/1636523429e20aa29c7c4376d6.png" alt="">
+          <div class="pname">带外罩推力球轴承</div><div class="arrow">→</div>
+        </a>
+      </div>
+      <div class="sub-tabs" style="margin-top:14px;"><span class="tab active2">推力滚子轴承</span></div>
+      <div class="card-row">
+        <a href="#" class="product-item">
+          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/163167180598b9da744a1ba046.png" alt="">
+          <div class="pname">推力圆柱滚子轴承</div><div class="arrow">→</div>
+        </a>
+        <a href="#" class="product-item">
+          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/16316718334878ec6c2e698305.png" alt="">
+          <div class="pname">推力圆锥滚子轴承</div><div class="arrow">→</div>
+        </a>
+        <a href="#" class="product-item">
+          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/1631671901ab10bf688491d7aa.png" alt="">
+          <div class="pname">推力调心滚子轴承</div><div class="arrow">→</div>
+        </a>
+      </div>
+      <div class="sub-tabs" style="margin-top:14px;"><span class="tab active2">推力角接触球轴承</span></div>
+      <div class="card-row">
+        <a href="#" class="product-item">
+          <img src="https://www.zwz-bearing.com//Public/Upload/image/20210915/163167176276eb13a2d8ac9c25.png" alt="">
+          <div class="pname">双向推力角接触球轴承</div><div class="arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 关于 -->
+<div class="wrap" id="about">
+  <div class="about-wrap">
+    <div class="about-grid">
+      <div class="about-left">
+        <h3>关于 <span class="accent">凯瑞精工轴承</span></h3>
+        <p><strong>瓦房店凯瑞精工轴承有限公司</strong> 坐落于"中国轴承之都"辽宁省瓦房店市，专业从事高品质轴承研发、生产与销售。</p>
+        <p>公司拥有先进的数控生产设备和精密检测仪器，严格遵循 ISO9001 质量管理体系。产品广泛应用于汽车工业、矿山冶金、工程机械、风电能源等行业。</p>
+        <p>全国销售由 <strong>上海瑞赐传动科技有限公司</strong> 全面负责。</p>
+        <div class="stats">
+          <div class="item"><div class="num">500万+</div><div class="label">年产能（套）</div></div>
+          <div class="item"><div class="num">1000+</div><div class="label">轴承型号</div></div>
+          <div class="item"><div class="num">20+</div><div class="label">行业经验</div></div>
+          <div class="item"><div class="num">ISO</div><div class="label">质量管理</div></div>
+        </div>
+      </div>
+      <div class="about-right">
+        <div class="card">
+          <h4>生产基地</h4>
+          <div class="row"><span>■</span><span><strong>瓦房店凯瑞精工轴承有限公司</strong><br>辽宁省瓦房店市</span></div>
+          <div class="row"><span>●</span><span><strong>上海瑞赐传动科技有限公司</strong><br>上海市 · 全国销售中心</span></div>
+          <div class="row"><span>✆</span><span>销售热线：18930707712</span></div>
+          <div style="margin-top:12px;padding-top:12px;border-top:1px solid #e8e8e8;">
+            <strong style="font-size:12px;color:#999;">主营：</strong>
+            <span class="tag">深沟球</span><span class="tag">角接触</span><span class="tag">调心球</span>
+            <span class="tag">圆柱滚子</span><span class="tag">圆锥滚子</span><span class="tag">调心滚子</span>
+            <span class="tag">推力</span><span class="tag">非标定制</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 联系 -->
+<div class="wrap" id="contact">
+  <div class="contact-wrap">
+    <h3>联系 <span class="accent">我们</span></h3>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="block"><h4>销售咨询</h4><p><strong>上海瑞赐传动科技有限公司</strong></p><p>电话：18930707712 · 邮箱：shanghairuici@163.com</p></div>
+        <div class="block"><h4>生产制造</h4><p><strong>瓦房店凯瑞精工轴承有限公司</strong><br>辽宁省瓦房店市</p></div>
+        <div class="block"><h4>工作时间</h4><p>周一至周五 08:00-17:00 · 周六 08:00-12:00</p></div>
+      </div>
+      <div class="contact-form">
+        <h4>在线咨询</h4>
+        <p>提供产品型号或工况参数，工程师为您推荐最优方案。批量采购可享优惠报价。</p>
+        <span class="btn">拨打电话咨询</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="wrap">瓦房店凯瑞精工轴承有限公司 &nbsp;|&nbsp; 辽宁·瓦房店 &nbsp;|&nbsp; 销售：上海瑞赐传动科技有限公司</div>
+</div>
+
+</body>
 </html>
