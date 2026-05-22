@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+  <meta charset="utf-8">
+
+  <meta name="description" content="联系我们 - 瓦房店凯瑞精工轴承有限公司。生产基地：辽宁瓦房店。全国销售：上海瑞赐传动科技。">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>联系我们 - 瓦房店凯瑞精工轴承有限公司</title>
+
+  <style>
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+
+      font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+
+      color: #fff;
+
+      overflow: hidden;
+
+      height: 100vh;
+
+      width: 100vw;
+
+      background: #0a0f1a;
+
+    }
+
+
+
+    /* ===== 全屏背景 ===== */
+
+    .hero-bg {
+
+      position: fixed;
+
+      top: 0; left: 0;
+
+      width: 100vw; height: 100vh;
+
+      background:
+
+        linear-gradient(135deg, rgba(10,15,26,0.85) 0%, rgba(20,40,60,0.7) 50%, rgba(10,15,26,0.85) 100%),
+
+        url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"%3E%3Crect fill="%230a0f1a" width="1600" height="900"/%3E%3Cg opacity="0.04"%3E%3Ccircle cx="300" cy="200" r="350" fill="%23b22222"/%3E%3Ccircle cx="1300" cy="600" r="400" fill="%23b22222"/%3E%3Ccircle cx="800" cy="800" r="250" fill="%23b22222"/%3E%3C/g%3E%3C/svg%3E');
+
+      background-size: cover;
+
+      z-index: 0;
+
+    }
+
+    .hero-bg::after {
+
+      content: '';
+
+      position: absolute;
+
+      bottom: 0; left: 0; right: 0;
+
+      height: 200px;
+
+      background: linear-gradient(to top, rgba(10,15,26,0.6), transparent);
+
+    }
+
+
+
+    /* ===== 粒子/网格装饰 ===== */
+
+    .grid-overlay {
+
+      position: fixed;
+
+      top: 0; left: 0;
+
+      width: 100vw; height: 100vh;
+
+      background-image:
+
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+
+      background-size: 60px 60px;
+
+      z-index: 1;
+
+      pointer-events: none;
+
+    }
+
+
+
+    /* ===== 顶部导航 ===== */
+
+    .nav-bar {
+
+      position: fixed;
+
+      top: 0; left: 0; right: 0;
+
+      z-index: 50;
+
+      padding: 24px 60px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      backdrop-filter: blur(8px);
+
+      background: rgba(10,15,26,0.3);
+
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+
+    }
+
+    .nav-logo {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 14px;
+
+    }
+
+    .nav-logo .icon {
+
+      width: 48px; height: 48px;
+
+      background: linear-gradient(135deg, #b22222, #d43b3b);
+
+      border-radius: 10px;
+
+      display: flex; align-items: center; justify-content: center;
+
+      font-weight: 900; font-size: 14px; letter-spacing: 1px;
+
+    }
+
+    .nav-logo .text h1 {
+
+      font-size: 20px; font-weight: 700; letter-spacing: 1px;
+
+    }
+
+    .nav-logo .text span {
+
+      font-size: 12px; color: rgba(255,255,255,0.4); letter-spacing: 0.5px;
+
+    }
+
+
+
+    .nav-links { display: flex; gap: 36px; }
+
+    .nav-links a {
+
+      font-size: 14px; color: rgba(255,255,255,0.5);
+
+      text-decoration: none; letter-spacing: 1px; transition: color .3s;
+
+      position: relative;
+
+    }
+
+    .nav-links a::after {
+
+      content: '';
+
+      position: absolute;
+
+      bottom: -4px; left: 0;
+
+      width: 0; height: 1.5px;
+
+      background: #b22222;
+
+      transition: width .3s;
+
+    }
+
+    .nav-links a:hover { color: #fff; }
+
+    .nav-links a:hover::after { width: 100%; }
+
+
+
+    /* ===== 主体内容 ===== */
+
+    .hero-content {
+
+      position: relative;
+
+      z-index: 10;
+
+      height: 100vh;
+
+      display: flex;
+
+      flex-direction: column;
+
+      justify-content: center;
+
+      padding: 0 80px;
+
+      max-width: 900px;
+
+    }
+
+
+
+    .hero-content .badge {
+
+      display: inline-block;
+
+      font-size: 12px;
+
+      letter-spacing: 4px;
+
+      color: rgba(255,255,255,0.3);
+
+      border: 1px solid rgba(255,255,255,0.08);
+
+      padding: 8px 20px;
+
+      border-radius: 100px;
+
+      margin-bottom: 32px;
+
+      width: fit-content;
+
+    }
+
+
+
+    .hero-content h2 {
+
+      font-size: 72px;
+
+      font-weight: 800;
+
+      line-height: 1.1;
+
+      margin-bottom: 12px;
+
+      letter-spacing: -1px;
+
+    }
+
+    .hero-content h2 .accent {
+
+      background: linear-gradient(90deg, #b22222, #e86060);
+
+      -webkit-background-clip: text;
+
+      -webkit-text-fill-color: transparent;
+
+      background-clip: text;
+
+    }
+
+
+
+    .hero-content .sub {
+
+      font-size: 48px;
+
+      font-weight: 300;
+
+      color: rgba(255,255,255,0.15);
+
+      letter-spacing: 3px;
+
+      margin-bottom: 28px;
+
+    }
+
+
+
+    .hero-content .desc {
+
+      font-size: 17px;
+
+      color: rgba(255,255,255,0.45);
+
+      line-height: 1.8;
+
+      max-width: 600px;
+
+      margin-bottom: 48px;
+
+    }
+
+
+
+    .hero-content .actions {
+
+      display: flex;
+
+      gap: 20px;
+
+      align-items: center;
+
+    }
+
+
+
+    .btn-primary {
+
+      display: inline-block;
+
+      padding: 16px 44px;
+
+      background: linear-gradient(135deg, #b22222, #d43b3b);
+
+      color: #fff;
+
+      font-size: 15px;
+
+      font-weight: 600;
+
+      border-radius: 8px;
+
+      text-decoration: none;
+
+      letter-spacing: 1px;
+
+      transition: all .3s;
+
+    }
+
+    .btn-primary:hover {
+
+      transform: translateY(-2px);
+
+      box-shadow: 0 8px 32px rgba(178,34,34,0.3);
+
+    }
+
+
+
+    .btn-outline {
+
+      display: inline-block;
+
+      padding: 16px 44px;
+
+      border: 1px solid rgba(255,255,255,0.15);
+
+      color: rgba(255,255,255,0.6);
+
+      border-radius: 8px;
+
+      font-size: 15px;
+
+      font-weight: 500;
+
+      text-decoration: none;
+
+      letter-spacing: 1px;
+
+      transition: all .3s;
+
+    }
+
+    .btn-outline:hover {
+
+      border-color: rgba(255,255,255,0.4);
+
+      color: #fff;
+
+    }
+
+
+
+    /* ===== 底部四个入口 ===== */
+
+    .entrance-row {
+
+      position: fixed;
+
+      bottom: 0; left: 0; right: 0;
+
+      z-index: 20;
+
+      display: flex;
+
+      border-top: 1px solid rgba(255,255,255,0.04);
+
+      background: rgba(10,15,26,0.6);
+
+      backdrop-filter: blur(12px);
+
+    }
+
+    .entrance-item {
+
+      flex: 1;
+
+      padding: 28px 20px;
+
+      text-align: center;
+
+      text-decoration: none;
+
+      color: rgba(255,255,255,0.35);
+
+      transition: all .3s;
+
+      border-right: 1px solid rgba(255,255,255,0.03);
+
+      position: relative;
+
+      cursor: default;
+
+    }
+
+    .entrance-item:last-child { border-right: none; }
+
+    .entrance-item:hover {
+
+      color: #fff;
+
+      background: rgba(178,34,34,0.06);
+
+    }
+
+    .entrance-item:hover .entrance-icon {
+
+      transform: translateY(-3px);
+
+    }
+
+    .entrance-item .entrance-icon {
+
+      font-size: 28px;
+
+      margin-bottom: 10px;
+
+      transition: transform .2s;
+
+    }
+
+    .entrance-item .entrance-label {
+
+      font-size: 14px;
+
+      font-weight: 500;
+
+      letter-spacing: 2px;
+
+    }
+
+    .entrance-item .entrance-sub {
+
+      font-size: 11px;
+
+      color: rgba(255,255,255,0.2);
+
+      margin-top: 4px;
+
+    }
+
+
+
+    /* ===== 右下角信息 ===== */
+
+    .corner-info {
+
+      position: fixed;
+
+      bottom: 120px;
+
+      right: 40px;
+
+      z-index: 15;
+
+      text-align: right;
+
+    }
+
+    .corner-info .line {
+
+      font-size: 12px;
+
+      color: rgba(255,255,255,0.15);
+
+      letter-spacing: 1px;
+
+      line-height: 1.8;
+
+    }
+
+    .corner-info .highlight {
+
+      color: rgba(178,34,34,0.5);
+
+    }
+
+
+
+    /* ===== 左下角年份 ===== */
+
+    .year-info {
+
+      position: fixed;
+
+      bottom: 120px;
+
+      left: 40px;
+
+      z-index: 15;
+
+    }
+
+    .year-info .big {
+
+      font-size: 72px;
+
+      font-weight: 900;
+
+      color: rgba(255,255,255,0.02);
+
+      line-height: 1;
+
+      letter-spacing: 4px;
+
+    }
+
+    .year-info .small {
+
+      font-size: 11px;
+
+      color: rgba(255,255,255,0.1);
+
+      letter-spacing: 2px;
+
+    }
+
+
+
+    /* ===== 动画 ===== */
+
+    .fade-up {
+
+      opacity: 0;
+
+      transform: translateY(30px);
+
+      animation: fadeUp 1s ease forwards;
+
+    }
+
+    .fade-up.d1 { animation-delay: 0.1s; }
+
+    .fade-up.d2 { animation-delay: 0.3s; }
+
+    .fade-up.d3 { animation-delay: 0.5s; }
+
+    .fade-up.d4 { animation-delay: 0.7s; }
+
+    .fade-up.d5 { animation-delay: 0.9s; }
+
+
+
+    @keyframes fadeUp {
+
+      to { opacity: 1; transform: translateY(0); }
+
+    }
+
+
+
+    /* ===== 装饰线 ===== */
+
+    .deco-line {
+
+      position: fixed;
+
+      top: 0; left: 80px;
+
+      width: 1px; height: 100vh;
+
+      background: linear-gradient(to bottom, transparent, rgba(178,34,34,0.08) 50%, transparent);
+
+      z-index: 2;
+
+      pointer-events: none;
+
+    }
+
+    .deco-line-r {
+
+      left: auto;
+
+      right: 80px;
+
+    }
+
+
+
+    /* ===== 响应式 ===== */
+
+    @media (max-width: 900px) {
+
+      .nav-bar { padding: 20px 30px; }
+
+      .nav-links { display: none; }
+
+      .hero-content { padding: 0 40px; }
+
+      .hero-content h2 { font-size: 40px; }
+
+      .hero-content .sub { font-size: 28px; }
+
+      .entrance-row .entrance-sub { display: none; }
+
+      .entrance-item { padding: 20px 12px; }
+
+      .corner-info, .year-info { display: none; }
+
+      .deco-line { display: none; }
+
+    }
+
+    @media (max-width: 600px) {
+
+      .hero-content h2 { font-size: 32px; }
+
+      .hero-content .sub { font-size: 20px; }
+
+      .hero-content .actions { flex-direction: column; align-items: flex-start; }
+
+      .entrance-item .entrance-label { font-size: 12px; letter-spacing: 1px; }
+
+    }
+
+      .page-section { padding: 80px 0; text-align: center; }
+
+    .page-section h2 { font-size: 2rem; margin-bottom: 30px; }
+
+    .contact-info { max-width: 600px; margin: 0 auto; text-align: left; }
+
+    .contact-info p { font-size: 1.05rem; line-height: 2; color: rgba(255,255,255,0.85); padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+    .contact-info p:last-child { border-bottom: none; }
+
+    .contact-info span { color: #3b82f6; }
+
+  </style>
+
+</head>
+
+<body>
+
+  <nav class="nav">
+
+    <a href="/" class="logo">凯瑞精工</a>
+
+    <div class="nav-links">
+
+      <a href="/">首页</a>
+
+      <a href="/bearing.html">产品中心</a>
+
+      <a href="/about.html">关于我们</a>
+
+      <a href="/contact.html" class="active">联系我们</a>
+
+    </div>
+
+  </nav>
+
+  <div class="hero" style="padding:120px 24px 80px">
+
+    <h1><span style="color:#3b82f6">联系</span>我们</h1>
+
+  </div>
+
+  <div class="page-section" style="background:#0f172a">
+
+    <div class="contact-info">
+
+      <p><span>公司名称：</span>瓦房店凯瑞精工轴承有限公司</p>
+
+      <p><span>地址：</span>辽宁省瓦房店市</p>
+
+      <p><span>电话：</span>18930707712</p>
+
+      <p><span>邮箱：</span>shanghairuici@163.com</p>
+
+    </div>
+
+  </div>
+
+  <footer class="footer">
+
+    <p>&copy; 2026 瓦房店凯瑞精工轴承有限公司</p>
+
+  </footer>
+
+</body>
+
+</html>
